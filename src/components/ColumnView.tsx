@@ -8,11 +8,12 @@ import { useBoardStore } from '../store/useBoardStore'
 
 type Props = {
   column: Column
-  cards: Card[]
+  cards: Card[] // the cards to show (may be filtered)
+  dragDisabled?: boolean
   onOpenCard: (cardId: string) => void
 }
 
-function ColumnView({ column, cards, onOpenCard }: Props) {
+function ColumnView({ column, cards, dragDisabled = false, onOpenCard }: Props) {
   // the whole column is a drop zone, so empty columns can receive cards too
   const { setNodeRef, isOver } = useDroppable({ id: column.id })
   const renameColumn = useBoardStore((s) => s.renameColumn)
@@ -45,14 +46,14 @@ function ColumnView({ column, cards, onOpenCard }: Props) {
         </button>
       </header>
 
-      <SortableContext items={column.cardIds} strategy={verticalListSortingStrategy}>
+      <SortableContext items={cards.map((c) => c.id)} strategy={verticalListSortingStrategy}>
         <div ref={setNodeRef} className="flex min-h-16 flex-1 flex-col gap-2 overflow-y-auto px-3 pb-2">
           {cards.map((card) => (
-            <SortableCard key={card.id} card={card} onOpen={() => onOpenCard(card.id)} />
+            <SortableCard key={card.id} card={card} disabled={dragDisabled} onOpen={() => onOpenCard(card.id)} />
           ))}
           {cards.length === 0 && (
             <p className="rounded-xl border border-dashed border-white/10 py-6 text-center text-xs text-slate-500">
-              Drop cards here
+              {dragDisabled ? 'No matching cards' : 'Drop cards here'}
             </p>
           )}
         </div>

@@ -22,12 +22,21 @@ import ColumnView from './ColumnView'
 import CardItem from './CardItem'
 import CardModal from './CardModal'
 import AddColumn from './AddColumn'
+import { useFilterStore } from '../store/useFilterStore'
+import { isFiltering, matchesFilter } from '../lib/filter'
 
 function BoardView() {
   const board = useActiveBoard()
   const moveCard = useBoardStore((s) => s.moveCard)
   const [openCardId, setOpenCardId] = useState<string | null>(null)
   const closeCard = useCallback(() => setOpenCardId(null), [])
+
+  // search and filters from the bar above the board
+  const text = useFilterStore((s) => s.text)
+  const priority = useFilterStore((s) => s.priority)
+  const label = useFilterStore((s) => s.label)
+  const filter = { text, priority, label }
+  const filtering = isFiltering(filter)
 
   // while dragging we show a preview copy of the columns, and only save once the card is dropped.
   // that way one drag = one undo step
@@ -124,7 +133,8 @@ function BoardView() {
           <ColumnView
             key={column.id}
             column={column}
-            cards={column.cardIds.map((id) => board.cards[id])}
+            cards={column.cardIds.map((id) => board.cards[id]).filter((card) => !filtering || matchesFilter(card, filter))}
+            dragDisabled={filtering}
             onOpenCard={setOpenCardId}
           />
         ))}

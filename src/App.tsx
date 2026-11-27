@@ -1,6 +1,7 @@
 import BoardView from './components/BoardView'
 import UndoRedo from './components/UndoRedo'
 import BoardSwitcher from './components/BoardSwitcher'
+import FilterBar from './components/FilterBar'
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <div className="flex-1" />
         <UndoRedo />
       </header>
+      <FilterBar />
 
       <main className="flex-1 overflow-auto p-4">
         <BoardView />
