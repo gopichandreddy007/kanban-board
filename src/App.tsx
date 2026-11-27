@@ -1,3 +1,5 @@
+import BoardView from './components/BoardView'
+
 function App() {
   return (
     <div className="flex h-full flex-col">
@@ -8,7 +10,7 @@ function App() {
       </header>
 
       <main className="flex-1 overflow-auto p-4">
-        <p className="text-slate-400">Board coming soon</p>
+        <BoardView />
       </main>
     </div>
   )
