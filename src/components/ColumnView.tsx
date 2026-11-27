@@ -3,6 +3,8 @@ import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import type { Card, Column } from '../lib/types'
 import SortableCard from './SortableCard'
 import AddCardForm from './AddCardForm'
+import InlineEdit from './InlineEdit'
+import { useBoardStore } from '../store/useBoardStore'
 
 type Props = {
   column: Column
@@ -13,6 +15,13 @@ type Props = {
 function ColumnView({ column, cards, onOpenCard }: Props) {
   // the whole column is a drop zone, so empty columns can receive cards too
   const { setNodeRef, isOver } = useDroppable({ id: column.id })
+  const renameColumn = useBoardStore((s) => s.renameColumn)
+  const deleteColumn = useBoardStore((s) => s.deleteColumn)
+
+  function remove() {
+    const warning = cards.length > 0 ? ` and its ${cards.length} card${cards.length === 1 ? '' : 's'}` : ''
+    if (confirm(`Delete "${column.title}"${warning}? You can undo this.`)) deleteColumn(column.id)
+  }
 
   return (
     <section
@@ -21,9 +30,19 @@ function ColumnView({ column, cards, onOpenCard }: Props) {
         isOver ? 'ring-violet-400/60' : 'ring-white/10'
       }`}
     >
-      <header className="flex items-center gap-2 px-3 pt-3 pb-2">
-        <h2 className="flex-1 truncate font-semibold">{column.title}</h2>
+      <header className="group flex items-center gap-2 px-2 pt-3 pb-2">
+        <h2 className="flex min-w-0 flex-1 font-semibold">
+          <InlineEdit value={column.title} onSave={(title) => renameColumn(column.id, title)} label="Rename column" className="flex-1" />
+        </h2>
         <span className="rounded-full bg-white/10 px-2 text-xs text-slate-300">{cards.length}</span>
+        <button
+          onClick={remove}
+          aria-label={`Delete column ${column.title}`}
+          title="Delete column"
+          className="rounded-md px-1 text-sm text-slate-500 opacity-0 transition group-hover:opacity-100 hover:text-rose-400 focus:opacity-100"
+        >
+          🗑
+        </button>
       </header>
 
       <SortableContext items={column.cardIds} strategy={verticalListSortingStrategy}>

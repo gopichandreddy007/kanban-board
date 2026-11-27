@@ -21,6 +21,7 @@ import type { Column } from '../lib/types'
 import ColumnView from './ColumnView'
 import CardItem from './CardItem'
 import CardModal from './CardModal'
+import AddColumn from './AddColumn'
 
 function BoardView() {
   const board = useActiveBoard()
@@ -127,6 +128,7 @@ function BoardView() {
             onOpenCard={setOpenCardId}
           />
         ))}
+        <AddColumn />
       </div>
 
       {/* the card that follows the pointer */}
