@@ -92,6 +92,12 @@ describe('moveCard', () => {
     expect(ids(moveCard(board, 'a', board.columns[0].id, 99), 0)).toEqual(['b', 'c', 'a'])
   })
 
+  it('returns the same board when the card is dropped where it was', () => {
+    const board = sampleBoard()
+    expect(moveCard(board, 'b', board.columns[0].id, 1)).toBe(board)
+    expect(moveCard(board, 'c', board.columns[0].id, 99)).toBe(board)
+  })
+
   it('ignores unknown cards or columns', () => {
     const board = sampleBoard()
     expect(moveCard(board, 'nope', board.columns[1].id, 0)).toBe(board)

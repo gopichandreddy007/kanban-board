@@ -66,6 +66,8 @@ export function moveCard(board: Board, cardId: string, toColumnId: string, toInd
   const from = findColumnOfCard(board, cardId)
   const to = board.columns.find((c) => c.id === toColumnId)
   if (!from || !to) return board
+  // dropped back where it was: nothing to do (and no empty undo step)
+  if (from.id === to.id && from.cardIds.indexOf(cardId) === Math.min(toIndex, from.cardIds.length - 1)) return board
 
   // take the card out first, then put it in at the new spot
   const columns = board.columns.map((c) => ({ ...c, cardIds: c.cardIds.filter((id) => id !== cardId) }))
