@@ -29,6 +29,7 @@ function SortableCard({ card, onOpen }: Props) {
       {...attributes}
       {...listeners}
       onKeyDown={onKeyDown}
+      data-card-id={card.id}
       aria-label={`${card.title}. Press Space to move, Enter to edit`}
       style={{ transform: CSS.Transform.toString(transform), transition }}
       // the original stays in place as a faded "ghost" while the overlay follows the pointer

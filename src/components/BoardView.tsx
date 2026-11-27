@@ -76,12 +76,18 @@ function BoardView() {
   }
 
   function onDragEnd({ active, over }: DragEndEvent) {
+    const cardId = String(active.id)
     if (over && previewColumns) {
-      const target = dropTarget(previewColumns, String(active.id), String(over.id))
-      if (target) moveCard(String(active.id), target.columnId, target.index)
+      const target = dropTarget(previewColumns, cardId, String(over.id))
+      if (target) moveCard(cardId, target.columnId, target.index)
     }
     setActiveId(null)
     setPreviewColumns(null)
+    // a card moved to another column is drawn again from scratch and loses keyboard focus.
+    // put the focus back on it, so keyboard users can keep going
+    requestAnimationFrame(() => {
+      document.querySelector<HTMLElement>(`[data-card-id="${CSS.escape(cardId)}"]`)?.focus()
+    })
   }
 
   function onDragCancel() {
