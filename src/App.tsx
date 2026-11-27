@@ -1,5 +1,6 @@
 import BoardView from './components/BoardView'
 import UndoRedo from './components/UndoRedo'
+import BoardSwitcher from './components/BoardSwitcher'
 
 function App() {
   return (
@@ -8,6 +9,7 @@ function App() {
         <h1 className="text-xl font-bold tracking-tight">
           📋 Flow<span className="text-violet-400">board</span>
         </h1>
+        <BoardSwitcher />
         <div className="flex-1" />
         <UndoRedo />
       </header>
