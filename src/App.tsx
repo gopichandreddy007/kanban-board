@@ -16,7 +16,8 @@ function App() {
       </header>
       <FilterBar />
 
-      <main className="flex-1 overflow-auto p-4">
+      {/* on phones the board scrolls sideways and stops at each column */}
+      <main className="flex-1 snap-x snap-mandatory overflow-auto p-4 sm:snap-none">
         <BoardView />
       </main>
     </div>

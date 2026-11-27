@@ -27,7 +27,7 @@ function ColumnView({ column, cards, dragDisabled = false, onOpenCard }: Props) 
   return (
     <section
       aria-label={column.title}
-      className={`flex max-h-full w-72 shrink-0 flex-col rounded-2xl bg-slate-900 ring-1 transition ${
+      className={`flex max-h-full w-72 shrink-0 snap-center flex-col rounded-2xl bg-slate-900 ring-1 transition ${
         isOver ? 'ring-violet-400/60' : 'ring-white/10'
       }`}
     >

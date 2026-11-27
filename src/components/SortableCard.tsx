@@ -34,7 +34,7 @@ function SortableCard({ card, disabled = false, onOpen }: Props) {
       aria-label={disabled ? `${card.title}. Press Enter to edit` : `${card.title}. Press Space to move, Enter to edit`}
       style={{ transform: CSS.Transform.toString(transform), transition }}
       // the original stays in place as a faded "ghost" while the overlay follows the pointer
-      className={`touch-manipulation rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
+      className={`select-none rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
         isDragging ? 'opacity-30' : ''
       }`}
     >

@@ -3,7 +3,8 @@ import {
   DndContext,
   DragOverlay,
   KeyboardSensor,
-  PointerSensor,
+  MouseSensor,
+  TouchSensor,
   closestCorners,
   useSensor,
   useSensors,
@@ -67,8 +68,10 @@ function BoardView() {
   }, [])
 
   const sensors = useSensors(
-    // the pointer has to move 5px before a drag starts, so a normal click still opens the card
-    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    // mouse: move 5px before a drag starts, so a normal click still opens the card
+    useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
+    // touch: press and hold for a moment, so swiping still scrolls the board
+    useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 6 } }),
     useSensor(KeyboardSensor, {
       coordinateGetter,
       keyboardCodes: { start: ['Space'], cancel: ['Escape'], end: ['Space', 'Enter'] },
