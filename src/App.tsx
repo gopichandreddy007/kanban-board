@@ -1,12 +1,15 @@
 import BoardView from './components/BoardView'
+import UndoRedo from './components/UndoRedo'
 
 function App() {
   return (
     <div className="flex h-full flex-col">
-      <header className="flex items-center justify-between border-b border-white/10 bg-slate-900/80 px-4 py-3 backdrop-blur">
+      <header className="flex flex-wrap items-center gap-3 border-b border-white/10 bg-slate-900/80 px-4 py-3 backdrop-blur">
         <h1 className="text-xl font-bold tracking-tight">
           📋 Flow<span className="text-violet-400">board</span>
         </h1>
+        <div className="flex-1" />
+        <UndoRedo />
       </header>
 
       <main className="flex-1 overflow-auto p-4">
