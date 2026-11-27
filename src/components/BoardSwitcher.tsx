@@ -60,6 +60,7 @@ function BoardSwitcher() {
         <button
           onClick={() => setCreating(true)}
           title="New board"
+          aria-label="New board"
           className="rounded-lg px-2.5 py-1.5 text-sm text-slate-300 ring-1 ring-white/10 hover:bg-white/10"
         >
           + Board

@@ -43,7 +43,8 @@ function InlineEdit({ value, onSave, label, className = '' }: Props) {
   }
 
   return (
-    <button onClick={start} title={`${label} (click to edit)`} className={`min-w-0 truncate rounded-md px-1.5 text-left hover:bg-white/5 ${className}`}>
+    // aria-label tells screen readers this is editable, not just text
+    <button onClick={start} aria-label={`${label}: ${value}`} title={`${label} (click to edit)`} className={`min-w-0 truncate rounded-md px-1.5 text-left hover:bg-white/5 ${className}`}>
       {value}
     </button>
   )
