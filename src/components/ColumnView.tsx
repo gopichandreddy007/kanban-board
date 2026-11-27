@@ -1,5 +1,6 @@
 import type { Card, Column } from '../lib/types'
 import CardItem from './CardItem'
+import AddCardForm from './AddCardForm'
 
 type Props = {
   column: Column
@@ -14,11 +15,15 @@ function ColumnView({ column, cards }: Props) {
         <span className="rounded-full bg-white/10 px-2 text-xs text-slate-300">{cards.length}</span>
       </header>
 
-      <div className="flex min-h-16 flex-1 flex-col gap-2 overflow-y-auto px-3 pb-3">
+      <div className="flex min-h-16 flex-1 flex-col gap-2 overflow-y-auto px-3 pb-2">
         {cards.map((card) => (
           <CardItem key={card.id} card={card} />
         ))}
       </div>
+
+      <footer className="px-3 pb-3">
+        <AddCardForm columnId={column.id} />
+      </footer>
     </section>
   )
 }
